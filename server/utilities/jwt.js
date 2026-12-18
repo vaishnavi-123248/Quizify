@@ -1,6 +1,11 @@
 const jwt = require('jsonwebtoken');
 
-const getSecret = () => process.env.JWT_SECRET || 'quizify_dev_fallback_secret_change_me';
+const getSecret = () => {
+  if (!process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET is not configured');
+  }
+  return process.env.JWT_SECRET;
+};
 
 const generateToken = (user) => {
   return jwt.sign(
