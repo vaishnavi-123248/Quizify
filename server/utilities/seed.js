@@ -6,8 +6,16 @@ const Course = require('../models/Course');
 const Quiz = require('../models/Quiz');
 const QuizAttempt = require('../models/QuizAttempt');
 const ActivityLog = require('../models/ActivityLog');
-
 const seedData = async () => {
+  if (
+    process.env.NODE_ENV === 'production' ||
+    process.env.ALLOW_DESTRUCTIVE_SEED !== 'true'
+  ) {
+    throw new Error(
+      'Seeding blocked. Enable it only for a local demo database.'
+    );
+  }
+
   await connectDB();
 
   console.log('Clearing existing Quizify collections...');
